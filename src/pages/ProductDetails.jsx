@@ -130,7 +130,7 @@ export default function ProductDetails() {
     if (!p) return;
     add(p, selectedQty);
     if (!user) {
-      navigate('/login?redirect=/cart', {
+      navigate('/login?redirect=/checkout', {
         state: {
           fromBuyNow: true,
           productName: p.name,
@@ -142,7 +142,14 @@ export default function ProductDetails() {
       });
       return;
     }
-    navigate('/cart');
+    navigate('/checkout', {
+      state: {
+        singleItem: {
+          ...p,
+          quantity: selectedQty,
+        },
+      },
+    });
   };
 
   // Reviews state

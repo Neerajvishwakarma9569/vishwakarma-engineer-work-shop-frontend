@@ -13,6 +13,7 @@ const About = lazy(() => import("./pages/About"));
 const Projects = lazy(() => import("./pages/Projects"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Cart = lazy(() => import("./pages/Cart"));
+const Checkout = lazy(() => import("./pages/Checkout"));
 const MyOrders = lazy(() => import("./pages/MyOrders"));
 const Profile = lazy(() => import("./pages/Profile"));
 const WorkerDashboard = lazy(() => import("./pages/WorkerDashboard"));
@@ -66,7 +67,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
           <Route path="/cart" element={<Cart />} />
-          <Route path="/checkout" element={<Navigate to="/cart" replace />} />
+          <Route path="/checkout" element={<Checkout />} />
           <Route
             path="/my-orders"
             element={

@@ -85,7 +85,7 @@ export default function Register() {
             <ShoppingCart size={18} style={{ flexShrink: 0, color: '#d97706' }} />
             <span>{location.state.notice}</span>
           </div>
-        ) : redirect === '/cart' && (
+        ) : (redirect === '/cart' || redirect === '/checkout') && (
           <div
             style={{
               display: 'flex',
@@ -102,7 +102,7 @@ export default function Register() {
             }}
           >
             <ShoppingCart size={17} style={{ flexShrink: 0 }} />
-            <span>Create an account to complete your checkout. Your cart products are saved!</span>
+            <span>Create an account to complete your payment and order. Your cart products are saved!</span>
           </div>
         )}
 

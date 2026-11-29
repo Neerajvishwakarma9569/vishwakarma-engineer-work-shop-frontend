@@ -106,7 +106,7 @@ export default function Login() {
               <ShoppingCart size={18} style={{ flexShrink: 0, color: '#d97706' }} />
               <span>{location.state.notice}</span>
             </div>
-          ) : redirect === '/cart' && (
+          ) : (redirect === '/cart' || redirect === '/checkout') && (
             <div
               style={{
                 display: 'flex',
@@ -123,7 +123,7 @@ export default function Login() {
               }}
             >
               <ShoppingCart size={17} style={{ flexShrink: 0 }} />
-              <span>Please sign in to proceed to checkout. Your cart products are saved!</span>
+              <span>Please sign in to proceed to checkout and payment. Your cart products are saved!</span>
             </div>
           )}
 
