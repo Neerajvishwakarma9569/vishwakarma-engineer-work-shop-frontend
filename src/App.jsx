@@ -66,6 +66,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Navigate to="/cart" replace />} />
           <Route
             path="/my-orders"
             element={

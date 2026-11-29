@@ -12,27 +12,35 @@ export function CartProvider({ children }) {
   const storageKey = `vew_cart:${ownerId}`;
   const [items, setItems] = useState([]);
   const [initialized, setInitialized] = useState(false);
-  const prevOwnerRef = useRef(null);
+  const prevOwnerRef = useRef("guest");
 
   // Sync / Load cart when auth state or user identity changes
   useEffect(() => {
     if (loading) return;
 
     const currentOwner = user?._id || user?.id || "guest";
-    prevOwnerRef.current = currentOwner;
 
-    if (user) {
+    if (user && currentOwner !== "guest") {
       // 1. Check guest items that were added before logging in
       let guestItems = [];
       try {
         guestItems = JSON.parse(localStorage.getItem("vew_cart:guest") || "[]");
-      } catch {}
+      } catch {
+        guestItems = [];
+      }
+
+      // Fallback: If localStorage was cleared prematurely or in-memory items were present during guest session
+      if ((!guestItems || guestItems.length === 0) && items.length > 0 && prevOwnerRef.current === "guest") {
+        guestItems = [...items];
+      }
 
       // 2. Check user's saved items in localStorage
       let localUserItems = [];
       try {
         localUserItems = JSON.parse(localStorage.getItem(`vew_cart:${currentOwner}`) || "[]");
-      } catch {}
+      } catch {
+        localUserItems = [];
+      }
 
       // 3. User's cart from backend MongoDB
       const serverItems = Array.isArray(user.cart) ? user.cart : [];
@@ -43,23 +51,33 @@ export function CartProvider({ children }) {
       // Merge guest items if any existed
       const mergedMap = new Map();
       baseItems.forEach((it) => {
-        if (it && (it._id || it.product)) {
-          const key = String(it._id || it.product);
+        if (!it) return;
+        const key = String(it._id || it.id || it.product || it.productId || "");
+        if (key) {
           mergedMap.set(key, { ...it, _id: key });
         }
       });
 
-      if (guestItems.length > 0) {
+      let hadGuestItems = false;
+      if (Array.isArray(guestItems) && guestItems.length > 0) {
+        hadGuestItems = true;
         guestItems.forEach((g) => {
-          if (!g || !g._id) return;
-          const key = String(g._id);
+          if (!g) return;
+          const key = String(g._id || g.id || g.productId || "");
+          if (!key) return;
+          const normalizedG = { ...g, _id: key };
           if (mergedMap.has(key)) {
             const existing = mergedMap.get(key);
-            mergedMap.set(key, { ...existing, quantity: (existing.quantity || 1) + (g.quantity || 1) });
+            mergedMap.set(key, {
+              ...existing,
+              ...normalizedG,
+              quantity: (Number(existing.quantity) || 1) + (Number(g.quantity) || 1),
+            });
           } else {
-            mergedMap.set(key, { ...g });
+            mergedMap.set(key, normalizedG);
           }
         });
+
         // Clear guest cart once merged into user account
         localStorage.removeItem("vew_cart:guest");
       }
@@ -70,11 +88,13 @@ export function CartProvider({ children }) {
       setInitialized(true);
 
       // Sync to backend if guest items were merged or local items existed
-      if (guestItems.length > 0 || (serverItems.length === 0 && localUserItems.length > 0)) {
-        api.put("/auth/cart", { cart: finalCart }).catch(() => {});
+      if (hadGuestItems || (serverItems.length === 0 && localUserItems.length > 0)) {
+        api.put("/auth/cart", { cart: finalCart }).catch((err) => {
+          console.warn("Failed to sync merged cart to server:", err.message);
+        });
       }
     } else {
-      // Guest user
+      // Guest user (logged out or unauthenticated)
       try {
         const guestItems = JSON.parse(localStorage.getItem("vew_cart:guest") || "[]");
         setItems(Array.isArray(guestItems) ? guestItems : []);
@@ -83,6 +103,8 @@ export function CartProvider({ children }) {
       }
       setInitialized(true);
     }
+
+    prevOwnerRef.current = currentOwner;
   }, [loading, user]);
 
   // Save changes to localStorage and backend
@@ -102,33 +124,63 @@ export function CartProvider({ children }) {
     }
   }, [items, storageKey, user, ownerId, initialized, loading]);
 
-  const add = (product, qty = 1) =>
+  const add = (product, qty = 1) => {
+    const quantityToAdd = Math.max(1, Number(qty) || 1);
+    const prodId = String(product._id || product.id || product.productId || "");
+    if (!prodId) return;
+
     setItems((old) => {
-      const quantityToAdd = Math.max(1, Number(qty) || 1);
-      const prodId = product._id || product.id;
-      const found = old.find((item) => (item._id || item.id) === prodId);
-      return found
+      const found = old.find((item) => String(item._id || item.id) === prodId);
+      const updated = found
         ? old.map((item) =>
-            (item._id || item.id) === prodId
-              ? { ...item, ...product, _id: prodId, quantity: (item.quantity || 1) + quantityToAdd }
+            String(item._id || item.id) === prodId
+              ? { ...item, ...product, _id: prodId, quantity: (Number(item.quantity) || 1) + quantityToAdd }
               : item,
           )
         : [...old, { ...product, _id: prodId, quantity: quantityToAdd }];
+
+      // Immediately write to localStorage to prevent race conditions during navigation
+      const curOwner = user?._id || user?.id || "guest";
+      try {
+        localStorage.setItem(`vew_cart:${curOwner}`, JSON.stringify(updated));
+      } catch {}
+
+      return updated;
     });
+  };
 
-  const change = (id, quantity) =>
-    setItems((old) =>
-      old.map((item) =>
-        (item._id || item.id) === id ? { ...item, quantity: Math.max(1, quantity) } : item,
-      ),
-    );
+  const change = (id, quantity) => {
+    const nextQty = Math.max(1, Number(quantity) || 1);
+    const targetId = String(id);
+    setItems((old) => {
+      const updated = old.map((item) =>
+        String(item._id || item.id) === targetId ? { ...item, quantity: nextQty } : item,
+      );
+      const curOwner = user?._id || user?.id || "guest";
+      try {
+        localStorage.setItem(`vew_cart:${curOwner}`, JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+  };
 
-  const remove = (id) =>
-    setItems((old) => old.filter((item) => (item._id || item.id) !== id));
+  const remove = (id) => {
+    const targetId = String(id);
+    setItems((old) => {
+      const updated = old.filter((item) => String(item._id || item.id) !== targetId);
+      const curOwner = user?._id || user?.id || "guest";
+      try {
+        localStorage.setItem(`vew_cart:${curOwner}`, JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+  };
 
   const clear = () => {
     setItems([]);
-    if (user && ownerId !== "guest") {
+    const curOwner = user?._id || user?.id || "guest";
+    localStorage.removeItem(`vew_cart:${curOwner}`);
+    if (user && curOwner !== "guest") {
       api.put("/auth/cart", { cart: [] }).catch(() => {});
     }
   };

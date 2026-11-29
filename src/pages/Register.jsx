@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { User, Mail, Phone, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
+import { Link, useNavigate, useSearchParams, useLocation } from "react-router-dom";
+import { User, Mail, Phone, Lock, Eye, EyeOff, ArrowRight, ShoppingCart } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import "./Css/Register.css";
 
@@ -16,6 +16,10 @@ export default function Register() {
   const [busy, setBusy] = useState(false);
   const { register } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
+
+  const redirect = searchParams.get('redirect') || location.state?.from || '';
 
   const submit = async (e) => {
     e.preventDefault();
@@ -40,13 +44,14 @@ export default function Register() {
 
     setBusy(true);
     try {
-      await register({
+      const u = await register({
         name: form.name.trim(),
         email: form.email.trim(),
         phone: cleanPhone,
         password: form.password,
       });
-      navigate("/");
+      const dest = u?.role === 'worker' ? '/worker-dashboard' : (redirect || '/');
+      navigate(dest, { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || "Registration failed. Please check your details.");
     } finally {
@@ -59,6 +64,27 @@ export default function Register() {
       <form className="form-card" onSubmit={submit}>
         <span className="eyebrow">JOIN OUR WORKSHOP</span>
         <h1>Create account</h1>
+
+        {redirect === '/cart' && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              padding: '10px 14px',
+              background: '#eff6ff',
+              border: '1px solid #bfdbfe',
+              borderRadius: '8px',
+              color: '#1e40af',
+              fontSize: '13px',
+              fontWeight: 600,
+              marginBottom: '16px',
+            }}
+          >
+            <ShoppingCart size={17} style={{ flexShrink: 0 }} />
+            <span>Create an account to complete your checkout. Your cart products are saved!</span>
+          </div>
+        )}
 
         <label>
           Full Name <span style={{ color: "#e11d48" }}>*</span>
@@ -98,10 +124,7 @@ export default function Register() {
               placeholder="10-digit mobile number (e.g. 9876543210)"
               maxLength={10}
               value={form.phone}
-              onChange={(e) => {
-                const numericOnly = e.target.value.replace(/\D/g, "").slice(0, 10);
-                setForm({ ...form, phone: numericOnly });
-              }}
+              onChange={(e) => setForm({ ...form, phone: e.target.value.replace(/\D/g, "").slice(0, 10) })}
             />
           </div>
         </label>
@@ -112,9 +135,8 @@ export default function Register() {
             <Lock size={16} className="auth-input-icon" />
             <input
               type={showPassword ? "text" : "password"}
-              minLength={6}
               required
-              placeholder="Minimum 6 characters"
+              placeholder="At least 6 characters"
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
             />
@@ -133,12 +155,15 @@ export default function Register() {
         {error && <p className="form-error">{error}</p>}
 
         <button className="btn btn-dark full" disabled={busy}>
-          {busy ? "Creating account..." : "Create account"}{" "}
+          {busy ? "Creating account..." : "Sign up"}{" "}
           <ArrowRight size={15} style={{ marginLeft: "6px" }} />
         </button>
 
-        <p>
-          Already registered? <Link to="/login">Login</Link>
+        <p className="auth-switch">
+          Already have an account?{" "}
+          <Link to={redirect ? `/login?redirect=${encodeURIComponent(redirect)}` : "/login"}>
+            Sign in
+          </Link>
         </p>
       </form>
     </main>

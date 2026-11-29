@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, Eye, EyeOff, ArrowRight } from 'lucide-react';
+import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom';
+import { Mail, Lock, Eye, EyeOff, ArrowRight, ShoppingCart, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import './Css/Login.css';
 
@@ -14,6 +14,16 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const { login, verify2FA, resend2FA } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
+
+  const redirect = searchParams.get('redirect') || location.state?.from || '';
+
+  const getDestination = (u) => {
+    if (u?.role === 'worker') return '/worker-dashboard';
+    if (redirect) return redirect;
+    return '/';
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -31,7 +41,7 @@ export default function Login() {
           setNotice(u.message || '6-digit OTP code sent to your email.');
         }
       } else {
-        navigate(u.role === 'worker' ? '/worker-dashboard' : '/');
+        navigate(getDestination(u), { replace: true });
       }
     } catch (err) {
       setError(err.response?.data?.message || err.message || 'Login failed.');
@@ -47,7 +57,7 @@ export default function Login() {
     setBusy(true);
     try {
       const u = await verify2FA({ email: form.email, otp });
-      navigate(u.role === 'worker' ? '/worker-dashboard' : '/');
+      navigate(getDestination(u), { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || err.message || 'Invalid or expired OTP.');
     } finally {
@@ -75,6 +85,28 @@ export default function Login() {
         <form className="form-card" onSubmit={submit}>
           <span className="eyebrow">WELCOME BACK</span>
           <h1>Login</h1>
+
+          {redirect === '/cart' && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                padding: '10px 14px',
+                background: '#eff6ff',
+                border: '1px solid #bfdbfe',
+                borderRadius: '8px',
+                color: '#1e40af',
+                fontSize: '13px',
+                fontWeight: 600,
+                marginBottom: '16px',
+              }}
+            >
+              <ShoppingCart size={17} style={{ flexShrink: 0 }} />
+              <span>Please sign in to proceed to checkout. Your cart products are saved!</span>
+            </div>
+          )}
+
           <label>
             Email or Mobile Number
             <div className="auth-input-group">
@@ -116,7 +148,12 @@ export default function Login() {
             <ArrowRight size={15} style={{ marginLeft: "6px" }} />
           </button>
           <p><Link to="/forgot-password">Forgot password?</Link></p>
-          <p>New here? <Link to="/register">Create an account</Link></p>
+          <p>
+            New here?{' '}
+            <Link to={redirect ? `/register?redirect=${encodeURIComponent(redirect)}` : "/register"}>
+              Create an account
+            </Link>
+          </p>
         </form>
       ) : (
         <form className="form-card" onSubmit={handleOtpSubmit}>
