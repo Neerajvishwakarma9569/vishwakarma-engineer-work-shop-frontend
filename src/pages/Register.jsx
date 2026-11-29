@@ -65,7 +65,27 @@ export default function Register() {
         <span className="eyebrow">JOIN OUR WORKSHOP</span>
         <h1>Create account</h1>
 
-        {redirect === '/cart' && (
+        {location.state?.notice ? (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              padding: '12px 14px',
+              background: '#fef3c7',
+              border: '1px solid #fde68a',
+              borderRadius: '8px',
+              color: '#92400e',
+              fontSize: '13.5px',
+              fontWeight: 650,
+              marginBottom: '16px',
+              lineHeight: 1.45,
+            }}
+          >
+            <ShoppingCart size={18} style={{ flexShrink: 0, color: '#d97706' }} />
+            <span>{location.state.notice}</span>
+          </div>
+        ) : redirect === '/cart' && (
           <div
             style={{
               display: 'flex',

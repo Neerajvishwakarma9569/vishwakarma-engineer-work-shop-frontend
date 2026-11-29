@@ -129,6 +129,19 @@ export default function ProductDetails() {
   const handleBuyNow = () => {
     if (!p) return;
     add(p, selectedQty);
+    if (!user) {
+      navigate('/login?redirect=/cart', {
+        state: {
+          fromBuyNow: true,
+          productName: p.name,
+          notice: t(
+            `Please log in or sign up to complete your purchase of "${p.name}".`,
+            `"${p.name}" की खरीद और पेमेंट करने के लिए कृपया लॉगिन या साइनअप करें।`
+          ),
+        },
+      });
+      return;
+    }
     navigate('/cart');
   };
 
@@ -492,7 +505,16 @@ export default function ProductDetails() {
               <Zap size={19} />
               <span>BUY NOW</span>
             </button>
+          </div>
 
+          {!user && (
+            <p className="buy-now-auth-prompt" style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12.5px", color: "#64748b", margin: "-6px 0 16px" }}>
+              <Lock size={13} style={{ color: "#d97706" }} />
+              <span>{t("Login or sign up required before payment checkout", "पेमेंट व चेकआउट के लिए लॉगिन/साइनअप आवश्यक है")}</span>
+            </p>
+          )}
+
+          <div className="product-actions-secondary" style={{ display: "flex", gap: "10px", marginBottom: "14px" }}>
             <button
               type="button"
               className="btn btn-detail-share"
