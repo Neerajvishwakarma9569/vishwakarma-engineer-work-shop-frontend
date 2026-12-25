@@ -1,14 +1,12 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, ShoppingCart, ArrowUpRight, Star, Share2 } from "lucide-react";
+import { ArrowRight, ShoppingCart, ArrowUpRight } from "lucide-react";
 import { useCart } from "../context/CartContext";
-import ShareModal from "./ShareModal";
 import "./Css/ProductCard.css";
 
 export default function ProductCard({ product }) {
   const { add } = useCart();
   const navigate = useNavigate();
-  const [showShareModal, setShowShareModal] = useState(false);
 
   const handleViewDetails = (e) => {
     e.preventDefault();
@@ -16,8 +14,7 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <>
-      <article className="product-card">
+    <article className="product-card">
         <Link to={`/products/${product._id}`} className="product-image">
           <img src={product.image} alt={product.name} />
           {product.featured && <span className="tag">Featured</span>}
@@ -25,20 +22,6 @@ export default function ProductCard({ product }) {
         <div className="product-info">
           <div className="product-card-title-row">
             <span className="eyebrow">{product.category}</span>
-            <div className="product-card-badges-row">
-              {product.shareCount > 0 && (
-                <span className="product-card-share-badge" title="Times shared">
-                  <Share2 size={11} /> {product.shareCount}
-                </span>
-              )}
-              {product.reviewCount > 0 && (
-                <span className="product-card-rating">
-                  <Star size={12} className="star-gold" fill="currentColor" />
-                  <strong>{product.averageRating}</strong>
-                  <small>({product.reviewCount})</small>
-                </span>
-              )}
-            </div>
           </div>
           <h3>
             <Link to={`/products/${product._id}`}>{product.name}</Link>
@@ -58,18 +41,6 @@ export default function ProductCard({ product }) {
                 : "Get a quote"}
             </strong>
             <div className="product-card-actions">
-              <button
-                type="button"
-                className="round-btn share-btn"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setShowShareModal(true);
-                }}
-                aria-label="Share product"
-                title="Share this product"
-              >
-                <Share2 size={16} />
-              </button>
               <button
                 className="round-btn"
                 onClick={() => add(product)}
@@ -99,13 +70,5 @@ export default function ProductCard({ product }) {
           )}
         </div>
       </article>
-
-      {/* Share Modal Dialog */}
-      <ShareModal
-        product={product}
-        isOpen={showShareModal}
-        onClose={() => setShowShareModal(false)}
-      />
-    </>
   );
 }

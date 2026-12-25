@@ -135,9 +135,6 @@ export default function Products() {
     if (sortBy === "name-asc") {
       return list.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
     }
-    if (sortBy === "rating") {
-      return list.sort((a, b) => Number(b.averageRating || 0) - Number(a.averageRating || 0));
-    }
     // "featured" default
     return list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
   }, [products, sortBy]);
@@ -301,7 +298,6 @@ export default function Products() {
               <option value="price-low">{t("Price: Low to High", "मूल्य: कम से अधिक")}</option>
               <option value="price-high">{t("Price: High to Low", "मूल्य: अधिक से कम")}</option>
               <option value="name-asc">{t("Name: A to Z", "नाम: A से Z")}</option>
-              <option value="rating">{t("Highest Rated", "सर्वोत्तम रेटिंग")}</option>
             </select>
           </div>
         </div>
