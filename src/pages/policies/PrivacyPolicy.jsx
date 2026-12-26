@@ -77,9 +77,9 @@ export default function PrivacyPolicy() {
         <p>
           <strong>Vishwakarma Engineer Workshop</strong><br />
           Attn: Privacy & Data Protection<br />
-          Address: Lucknow, Uttar Pradesh – 226010, India<br />
-          Email: <a href="mailto:privacy@vishwakarmaworkshop.in">privacy@vishwakarmaworkshop.in</a> / <a href="mailto:info@vishwakarmaworkshop.in">info@vishwakarmaworkshop.in</a><br />
-          Phone: +91 98765 43210
+          Address: Station Road, Thadeswari Ashram, Bharuwa Sumerpur, HAMIRPUR, Uttar Pradesh 210502<br />
+          Email: <a href="mailto:Niranjan7524894369@gmail.com">Niranjan7524894369@gmail.com</a><br />
+          Phone: <a href="tel:+916306374005">+91 63063 74005</a>
         </p>
       </div>
     </PolicyLayout>

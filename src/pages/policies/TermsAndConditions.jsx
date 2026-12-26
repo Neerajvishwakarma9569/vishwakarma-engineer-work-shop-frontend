@@ -57,7 +57,7 @@ export default function TermsAndConditions() {
       <div className="policy-section">
         <h2>7. Governing Law & Jurisdiction</h2>
         <p>
-          These terms and all contracts executed with Vishwakarma Engineer Workshop shall be governed by and construed in accordance with the laws of the Republic of India. Any legal disputes shall be subject to the exclusive jurisdiction of the competent courts in <strong>Lucknow, Uttar Pradesh</strong>.
+          These terms and all contracts executed with Vishwakarma Engineer Workshop shall be governed by and construed in accordance with the laws of the Republic of India. Any legal disputes shall be subject to the exclusive jurisdiction of the competent courts in <strong>Hamirpur, Uttar Pradesh</strong>.
         </p>
       </div>
     </PolicyLayout>

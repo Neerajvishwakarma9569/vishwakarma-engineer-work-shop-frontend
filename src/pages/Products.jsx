@@ -475,7 +475,7 @@ export default function Products() {
 
           <div className="cta-banner-actions">
             <a
-              href="https://wa.me/919569000000?text=Hello%20Vishwakarma%20Workshop,%20I%20want%20to%20inquire%20about%20a%20custom%20product%20design"
+              href="https://wa.me/916306374005?text=Hello%20Vishwakarma%20Workshop,%20I%20want%20to%20inquire%20about%20a%20custom%20product%20design"
               target="_blank"
               rel="noopener noreferrer"
               className="cta-btn-whatsapp"

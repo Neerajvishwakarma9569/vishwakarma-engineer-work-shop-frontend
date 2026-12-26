@@ -11,7 +11,7 @@ export default function ShippingPolicy() {
       <div className="policy-section">
         <h2>1. Delivery Coverage</h2>
         <p>
-          <strong>Vishwakarma Engineer Workshop</strong> provides delivery services across Lucknow, Uttar Pradesh, and adjoining North Indian states. For nationwide shipments of modular components and readymade hardware, we partner with reputable national logistics carriers.
+          <strong>Vishwakarma Engineer Workshop</strong> provides delivery services across Bharuwa Sumerpur, Hamirpur, Uttar Pradesh, and adjoining North Indian states. For nationwide shipments of modular components and readymade hardware, we partner with reputable national logistics carriers.
         </p>
       </div>
 

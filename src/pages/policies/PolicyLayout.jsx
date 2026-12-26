@@ -76,8 +76,8 @@ export default function PolicyLayout({
           <div className="policy-help-box">
             <h4>Have Questions?</h4>
             <p>Our customer support team is here to assist with any questions regarding policies or custom orders.</p>
-            <a href="tel:+919876543210" className="policy-help-btn">
-              Call Support: +91 98765 43210
+            <a href="tel:+916306374005" className="policy-help-btn">
+              Call Support: +91 63063 74005
             </a>
             <Link to="/contact" className="policy-contact-link">
               Send us a message <ArrowRight size={13} />

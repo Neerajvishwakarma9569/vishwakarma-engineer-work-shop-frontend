@@ -90,21 +90,21 @@ export default function Contact() {
               <MapPin />
               <span>
                 <b>Visit workshop</b>
-                <small>Near Thadeswari Ashram, Bharuwa Sumerpur , Station Road, Hamirpur, Uttar Pradesh-210301  </small>
+                <small>Station Road, Thadeswari Ashram, Bharuwa Sumerpur, HAMIRPUR, Uttar Pradesh 210502</small>
               </span>
             </div>
             <div className="contact-detail">
               <Phone />
               <span>
                 <b>Call us</b>
-                <small>+91 9569801987</small>
+                <small><a href="tel:+916306374005" style={{ color: "inherit", textDecoration: "none" }}>+91 63063 74005</a></small>
               </span>
             </div>
             <div className="contact-detail">
               <Mail />
               <span>
                 <b>Email</b>
-                <small>vishwkarmaneeraj63@gmail.com</small>
+                <small><a href="mailto:Niranjan7524894369@gmail.com" style={{ color: "inherit", textDecoration: "none" }}>Niranjan7524894369@gmail.com</a></small>
               </span>
             </div>
             <div className="contact-info-footer">VISHWAKARMA ENGINEER WORKSHOP</div>

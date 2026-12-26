@@ -48,8 +48,8 @@ export default function About() {
   const owner = teamData?.owner || {
     name: "Er. Ram Vishwakarma",
     jobTitle: "Founder & Master Engineer",
-    email: "vishwakarma.workshop@gmail.com",
-    phone: "+91 98765 43210",
+    email: "Niranjan7524894369@gmail.com",
+    phone: "+91 63063 74005",
     profileImageUrl: "/Images/vishlogo.png",
     experience: "20+ Years in Architectural Metal Fabrication & Engineering",
     quote:

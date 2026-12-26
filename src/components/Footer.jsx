@@ -33,7 +33,7 @@ export default function Footer() {
             <span className="footer-social-label">Follow Us</span>
             <div className="footer-social-links">
               <a
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/niranjanvishwakarma630/"
                 aria-label="Instagram"
                 target="_blank"
                 rel="noreferrer"
@@ -51,7 +51,7 @@ export default function Footer() {
                 <Facebook size={17} />
               </a>
               <a
-                href="https://www.youtube.com/"
+                href="https://www.youtube.com/channel/UC5ggOqjxVOdpbptMnYuMIBA"
                 aria-label="YouTube"
                 target="_blank"
                 rel="noreferrer"
@@ -60,7 +60,7 @@ export default function Footer() {
                 <Youtube size={17} />
               </a>
               <a
-                href="https://wa.me/919876543210"
+                href="https://wa.me/916306374005?text=Hello%20Vishwakarma%20Workshop,%20I%20need%20a%20quote%20for%20custom%20fabrication."
                 aria-label="WhatsApp"
                 target="_blank"
                 rel="noreferrer"
@@ -69,7 +69,7 @@ export default function Footer() {
                 <MessageCircle size={17} />
               </a>
               <a
-                href="mailto:info@vishwakarmaworkshop.in"
+                href="mailto:Niranjan7524894369@gmail.com"
                 aria-label="Email Us"
                 title="Email Us"
               >
@@ -138,18 +138,18 @@ export default function Footer() {
               <span>
                 <strong>Vishwakarma Engineer Work Shop</strong>
                 <br />
-                Lucknow, Uttar Pradesh – 226010, India
+                Station Road, Thadeswari Ashram, Bharuwa Sumerpur, HAMIRPUR, Uttar Pradesh 210502
               </span>
             </div>
 
             <div className="contact-item">
               <Phone size={17} className="contact-icon" />
-              <a href="tel:+919876543210">+91 98765 43210</a>
+              <a href="tel:+916306374005">+91 63063 74005</a>
             </div>
 
             <div className="contact-item">
               <Mail size={17} className="contact-icon" />
-              <a href="mailto:info@vishwakarmaworkshop.in">info@vishwakarmaworkshop.in</a>
+              <a href="mailto:Niranjan7524894369@gmail.com">Niranjan7524894369@gmail.com</a>
             </div>
 
             <div className="contact-item">
@@ -158,7 +158,7 @@ export default function Footer() {
             </div>
 
             <a
-              href="https://wa.me/919876543210?text=Hello%20Vishwakarma%20Workshop,%20I%20need%20a%20quote%20for%20custom%20fabrication."
+              href="https://wa.me/916306374005?text=Hello%20Vishwakarma%20Workshop,%20I%20need%20a%20quote%20for%20custom%20fabrication."
               target="_blank"
               rel="noreferrer"
               className="footer-wa-action"

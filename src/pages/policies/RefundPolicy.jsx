@@ -94,8 +94,8 @@ export default function RefundPolicy() {
           If your refund has been marked "Refund Completed" on the dashboard but has not reflected in your bank account after 7 business days, please share your <strong>Refund ID</strong> and <strong>Order ID</strong> with our finance desk:
         </p>
         <p>
-          Email: <a href="mailto:billing@vishwakarmaworkshop.in">billing@vishwakarmaworkshop.in</a><br />
-          Helpline: +91 98765 43210 (Mon – Sat, 9:00 AM – 7:00 PM IST)
+          Email: <a href="mailto:Niranjan7524894369@gmail.com">Niranjan7524894369@gmail.com</a><br />
+          Helpline: <a href="tel:+916306374005">+91 63063 74005</a> (Mon – Sat, 9:00 AM – 7:00 PM IST)
         </p>
       </div>
     </PolicyLayout>
